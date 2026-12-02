@@ -1,0 +1,9 @@
+# Archives de rendu
+*.zip
+
+# Fichiers d'éditeur et système
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
