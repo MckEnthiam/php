@@ -1,0 +1,572 @@
+/* ==========================================================================
+   Médiathèque IPNET : feuille de style
+   Charte visuelle reprise du site officiel ipnetlearninghub.com
+   (thème RemUI : police Inter, bleu #0051f9, bandeau marine #0d2137).
+   ========================================================================== */
+
+:root {
+    --bleu: #0051f9;            /* couleur principale (boutons, liens) */
+    --bleu-survol: #0045d4;
+    --bleu-actif: #0041c7;
+    --marine: #0d2137;          /* barre du haut */
+    --marine-2: #1a3a5c;
+    --pied: #1e506b;            /* pied de page */
+    --turquoise: #1a6e7e;       /* survol du menu */
+    --titre: #313848;           /* titres de section */
+    --texte-doux: #4c5a73;      /* descriptions */
+    --texte: #333333;
+    --fond-section: #dee7ee;    /* sections claires */
+    --fond: #f5f7fb;
+    --carte: #ffffff;
+    --bordure: #d5ddea;
+    --vert: #00a35c;
+    --vert-fond: #ecfdf5;
+    --rouge: #c62828;
+    --rouge-fond: #fdecea;
+    --ombre: 0 2px 10px rgba(13, 33, 55, 0.08);
+    --ombre-survol: 0 10px 24px rgba(13, 33, 55, 0.14);
+    --rayon: 8px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--texte);
+    background: var(--fond);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    color: var(--bleu);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+h1, h2, h3 {
+    color: var(--titre);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+/* --------------------------------------------------------------------------
+   Barre du haut (bandeau marine) et en-tête blanc avec logo
+   -------------------------------------------------------------------------- */
+.barre-haute {
+    background: var(--marine);
+    color: #fff;
+    font-size: 14px;
+    padding: 10px 24px;
+}
+
+.entete {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 80px;
+    padding: 0 24px;
+    background: #fff;
+    box-shadow: 0 1px 0 #e4eaec, 0 2px 8px rgba(13, 33, 55, 0.06);
+}
+
+.entete .logo {
+    display: flex;
+    align-items: center;
+}
+
+.entete .logo img {
+    display: block;
+    height: 56px;
+    width: auto;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.menu a {
+    position: relative;
+    padding: 8px 14px;
+    color: var(--texte);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.menu a:hover {
+    color: var(--turquoise);
+}
+
+.menu a.actif {
+    color: var(--bleu);
+    font-weight: 600;
+}
+
+.menu a.actif::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 0;
+    height: 2px;
+    background: var(--bleu);
+}
+
+/* --------------------------------------------------------------------------
+   Mise en page générale
+   -------------------------------------------------------------------------- */
+.conteneur {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.page {
+    padding-top: 48px;
+    padding-bottom: 56px;
+}
+
+.page > h1 {
+    font-size: 35px;
+    margin: 0 0 24px;
+}
+
+.section {
+    padding: 56px 0;
+}
+
+.section-claire {
+    background: var(--fond-section);
+}
+
+.titre-section {
+    font-size: 35px;
+    text-align: center;
+    margin: 0 0 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Accueil : bandeau d'accueil (hero) sombre, comme sur le site officiel
+   -------------------------------------------------------------------------- */
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 460px;
+    padding: 64px 24px;
+    text-align: center;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        linear-gradient(135deg, var(--marine) 0%, var(--marine-2) 55%, var(--pied) 100%);
+}
+
+.hero-contenu {
+    max-width: 900px;
+}
+
+.hero h1 {
+    color: #fff;
+    font-size: 44px;
+    margin: 0 0 18px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.hero p {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 17px;
+    line-height: 1.75;
+    margin: 0 0 28px;
+}
+
+.statistiques {
+    color: var(--texte-doux);
+    font-size: 20px;
+    text-align: center;
+    margin: 0 0 32px;
+}
+
+.statistiques strong {
+    color: var(--bleu);
+}
+
+.chiffres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+}
+
+.chiffre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 16px;
+    background: var(--carte);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+    border-top: 4px solid var(--bleu);
+}
+
+.chiffre-valeur {
+    color: var(--titre);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.chiffre-libelle {
+    color: var(--texte-doux);
+    font-size: 15px;
+    margin-top: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   Boutons (style « btn-primary » du thème : bleu, coins 5px, gras)
+   -------------------------------------------------------------------------- */
+.bouton {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 5px;
+    background: var(--bleu);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.bouton:hover {
+    background: var(--bleu-survol);
+    text-decoration: none;
+}
+
+.bouton:active {
+    background: var(--bleu-actif);
+}
+
+/* --------------------------------------------------------------------------
+   Filtres par catégorie
+   -------------------------------------------------------------------------- */
+.filtres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.filtres a {
+    padding: 7px 16px;
+    border: 1px solid var(--bordure);
+    border-radius: 5px;
+    background: var(--carte);
+    color: var(--texte);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.filtres a:hover {
+    border-color: var(--bleu);
+    color: var(--bleu);
+}
+
+.filtres a.actif {
+    background: var(--bleu);
+    border-color: var(--bleu);
+    color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Messages
+   -------------------------------------------------------------------------- */
+.message {
+    padding: 12px 16px;
+    border-radius: 5px;
+}
+
+.message.erreur {
+    background: var(--rouge-fond);
+    color: var(--rouge);
+    border-left: 4px solid var(--rouge);
+}
+
+.compteur {
+    color: var(--texte-doux);
+}
+
+.compteur strong {
+    color: var(--titre);
+}
+
+/* --------------------------------------------------------------------------
+   Grille de cartes (livres)
+   -------------------------------------------------------------------------- */
+.grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.carte {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.carte:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ombre-survol);
+}
+
+.carte h3 {
+    margin: 0 0 4px;
+    font-size: 18px;
+}
+
+.auteur {
+    margin: 0 0 12px;
+    color: var(--texte-doux);
+}
+
+.infos {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px;
+    font-size: 15px;
+}
+
+.infos li {
+    padding: 4px 0;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.infos span {
+    display: inline-block;
+    min-width: 90px;
+    color: var(--texte-doux);
+}
+
+.carte .lien {
+    margin-top: auto;
+    font-weight: 600;
+}
+
+/* Badges de disponibilité */
+.badge {
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.badge.dispo {
+    background: var(--vert-fond);
+    color: var(--vert);
+}
+
+.badge.indispo {
+    background: var(--rouge-fond);
+    color: var(--rouge);
+}
+
+.carte .badge {
+    align-self: flex-start;
+    margin-bottom: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Page détail
+   -------------------------------------------------------------------------- */
+.page-detail .auteur {
+    font-size: 18px;
+    margin-top: -16px;
+    margin-bottom: 24px;
+}
+
+.tableau-detail {
+    width: 100%;
+    max-width: 640px;
+    border-collapse: collapse;
+    background: var(--carte);
+    border-radius: var(--rayon);
+    overflow: hidden;
+    box-shadow: var(--ombre);
+    margin-bottom: 24px;
+}
+
+.tableau-detail th,
+.tableau-detail td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.tableau-detail tr:last-child th,
+.tableau-detail tr:last-child td {
+    border-bottom: none;
+}
+
+.tableau-detail th {
+    width: 40%;
+    background: #f5f7fb;
+    color: var(--titre);
+    font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Page texte (À propos)
+   -------------------------------------------------------------------------- */
+.page-texte p {
+    max-width: 800px;
+    color: var(--texte-doux);
+    font-size: 17px;
+}
+
+.date-jour {
+    display: inline-block;
+    padding: 12px 18px;
+    background: var(--carte);
+    border-left: 4px solid var(--bleu);
+    border-radius: 5px;
+    box-shadow: var(--ombre);
+}
+
+.date-jour strong {
+    color: var(--titre);
+}
+
+/* --------------------------------------------------------------------------
+   Pied de page (bleu pétrole du thème)
+   -------------------------------------------------------------------------- */
+.pied {
+    background: var(--pied);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+}
+
+.pied-contenu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 36px 24px 24px;
+}
+
+.pied-contenu p {
+    margin: 8px 0 0;
+}
+
+.pied-logo {
+    display: block;
+    height: 56px;
+    width: auto;
+    padding: 6px 10px;
+    background: #fff;
+    border-radius: 5px;
+}
+
+.pied-liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.pied a {
+    color: #fff;
+    font-weight: 500;
+}
+
+.pied-copyright {
+    margin: 0;
+    padding: 14px 24px;
+    text-align: center;
+    background: var(--marine);
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 13px;
+}
+
+/* --------------------------------------------------------------------------
+   Adaptation aux petits écrans
+   -------------------------------------------------------------------------- */
+@media (max-width: 700px) {
+    .barre-haute {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+
+    .entete {
+        position: static;
+        justify-content: center;
+        padding: 12px 16px;
+    }
+
+    .entete .logo img {
+        height: 46px;
+    }
+
+    .menu {
+        justify-content: center;
+    }
+
+    .conteneur {
+        padding: 0 16px;
+    }
+
+    .page {
+        padding-top: 32px;
+    }
+
+    .page > h1,
+    .titre-section {
+        font-size: 28px;
+    }
+
+    .hero {
+        min-height: 360px;
+        padding: 48px 16px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .statistiques {
+        font-size: 17px;
+    }
+
+    .pied-contenu {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

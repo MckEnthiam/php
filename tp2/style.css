@@ -1,0 +1,133 @@
+/* TP 2 PHP : feuille de style commune aux trois exercices
+   (même charte que le TP 1 : police Inter, bleu #0051f9, marine #0d2137). */
+
+:root {
+    --bleu: #0051f9;
+    --bleu-survol: #0045d4;
+    --marine: #0d2137;
+    --titre: #313848;
+    --texte-doux: #4c5a73;
+    --texte: #333333;
+    --fond: #f5f7fb;
+    --carte: #ffffff;
+    --bordure: #d5ddea;
+    --vert: #00a35c;
+    --vert-fond: #ecfdf5;
+    --orange: #b45309;
+    --orange-fond: #fff7ed;
+    --rouge: #c62828;
+    --rouge-fond: #fdecea;
+    --ombre: 0 2px 10px rgba(13, 33, 55, 0.08);
+    --rayon: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--texte);
+    background: var(--fond);
+}
+
+a { color: var(--bleu); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.entete {
+    background: var(--marine);
+    color: #fff;
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    align-items: center;
+    justify-content: space-between;
+}
+.entete strong { font-size: 1.1rem; }
+.entete nav a { color: #fff; margin-left: 16px; opacity: .85; }
+.entete nav a:hover, .entete nav a.actif { opacity: 1; text-decoration: underline; }
+
+.conteneur { max-width: 960px; margin: 32px auto; padding: 0 20px; }
+
+h1 { color: var(--titre); margin: 0 0 4px; font-size: 1.7rem; }
+h2 { color: var(--titre); font-size: 1.2rem; margin: 0 0 12px; }
+.sous-titre { color: var(--texte-doux); margin: 0 0 24px; }
+
+.carte {
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+    padding: 20px 24px;
+    margin-bottom: 20px;
+}
+
+form .champ { margin-bottom: 14px; }
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+input[type="text"], input[type="number"] {
+    width: 100%;
+    max-width: 360px;
+    padding: 9px 12px;
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+    font: inherit;
+}
+.ligne-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.ligne-form .champ { margin-bottom: 0; }
+
+.bouton {
+    display: inline-block;
+    background: var(--bleu);
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    padding: 9px 18px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.bouton:hover { background: var(--bleu-survol); text-decoration: none; }
+.bouton.secondaire { background: #fff; color: var(--bleu); border: 1px solid var(--bleu); }
+
+.message { border-radius: 6px; padding: 10px 14px; margin: 12px 0; }
+.message.succes { background: var(--vert-fond); color: var(--vert); border-left: 4px solid var(--vert); }
+.message.alerte { background: var(--orange-fond); color: var(--orange); border-left: 4px solid var(--orange); }
+.message.erreur { background: var(--rouge-fond); color: var(--rouge); border-left: 4px solid var(--rouge); }
+.message.info   { background: #eef3ff; color: var(--bleu); border-left: 4px solid var(--bleu); }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--bordure); text-align: left; }
+th { background: #eef2f8; color: var(--titre); }
+td.nombre, th.nombre { text-align: right; font-variant-numeric: tabular-nums; }
+tfoot td { font-weight: 700; }
+tr.surligne td { background: var(--vert-fond); }
+
+.grille-chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.chiffre { background: #f8fafc; border: 1px solid var(--bordure); border-radius: 6px; padding: 12px; }
+.chiffre span { display: block; color: var(--texte-doux); font-size: .9rem; }
+.chiffre strong { font-size: 1.3rem; color: var(--titre); }
+
+.bulletin dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 0; }
+.bulletin dt { font-weight: 600; color: var(--texte-doux); }
+.bulletin dd { margin: 0; }
+
+.salle { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; max-width: 460px; }
+.siege {
+    text-align: center;
+    padding: 6px 0;
+    border-radius: 4px;
+    font-size: .8rem;
+    background: var(--vert-fond);
+    color: var(--vert);
+    border: 1px solid var(--vert);
+}
+.siege.occupe { background: var(--rouge-fond); color: var(--rouge); border-color: var(--rouge); }
+
+.liste-exercices { list-style: none; padding: 0; margin: 0; }
+.liste-exercices li { margin-bottom: 12px; }
+
+footer { text-align: center; color: var(--texte-doux); font-size: .85rem; padding: 24px; }
+
+.marque { display: flex; align-items: center; gap: 12px; }
+.marque img { background: #fff; border-radius: 6px; padding: 3px 8px; height: 40px; width: auto; }
