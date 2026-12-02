@@ -3,10 +3,12 @@
 
 declare(strict_types=1);
 
-$nom      = '';
+require_once __DIR__ . '/notation.php';
+
+$nom           = '';
 $moyenneSaisie = '';
-$erreurs  = [];
-$bulletin = null;
+$erreurs       = [];
+$bulletin      = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // 1. Saisie du nom de l'étudiant.
@@ -14,66 +16,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // 2. Saisie de la moyenne (la virgule est acceptée : « 12,5 »).
     $moyenneSaisie = is_string($_POST['moyenne'] ?? null) ? trim($_POST['moyenne']) : '';
-    $moyenne = filter_var(str_replace(',', '.', $moyenneSaisie), FILTER_VALIDATE_FLOAT);
 
     if ($nom === '') {
         $erreurs[] = "Veuillez saisir le nom de l'étudiant.";
     }
 
     // 3. Vérification : la moyenne doit être un nombre compris entre 0 et 20.
-    if ($moyenneSaisie === '') {
-        $erreurs[] = 'Veuillez saisir la moyenne générale.';
-    } elseif ($moyenne === false) {
-        $erreurs[] = 'La moyenne doit être un nombre (exemple : 12,5).';
-    } elseif ($moyenne < 0 || $moyenne > 20) {
-        $erreurs[] = 'Erreur : la moyenne doit être comprise entre 0 et 20. Valeur saisie : '
-            . $moyenneSaisie . '.';
+    $erreur = erreurMoyenne($moyenneSaisie);
+    if ($erreur !== null) {
+        $erreurs[] = $erreur;
     }
 
     if (count($erreurs) === 0) {
-        // 4. Détermination de la mention (if / elseif / else).
-        if ($moyenne < 10) {
-            $decision = 'Ajourné';
-        } elseif ($moyenne < 12) {
-            $decision = 'Passable';
-        } elseif ($moyenne < 14) {
-            $decision = 'Assez bien';
-        } elseif ($moyenne < 16) {
-            $decision = 'Bien';
-        } else {
-            $decision = 'Très bien';
-        }
-
-        // Message personnalisé selon la décision (switch).
-        switch ($decision) {
-            case 'Très bien':
-                $message = 'Félicitations ! Excellent travail.';
-                $classe  = 'succes';
-                break;
-            case 'Bien':
-                $message = 'Très bon résultat, continuez sur cette lancée.';
-                $classe  = 'succes';
-                break;
-            case 'Assez bien':
-                $message = 'Bon travail, vous pouvez encore progresser.';
-                $classe  = 'info';
-                break;
-            case 'Passable':
-                $message = 'Vous avez validé, mais il faudra fournir plus d\'efforts.';
-                $classe  = 'alerte';
-                break;
-            default: // Ajourné
-                $message = 'Vous devez reprendre les efforts pour réussir.';
-                $classe  = 'erreur';
-        }
-
-        $bulletin = [
-            'nom'      => $nom,
-            'moyenne'  => $moyenne,
-            'decision' => $decision,
-            'message'  => $message,
-            'classe'   => $classe,
-        ];
+        // 4. Décision (if / elseif / else) et message personnalisé (switch).
+        $moyenne  = lireMoyenne($moyenneSaisie);
+        $decision = determinerDecision($moyenne);
+        $bulletin = ['nom' => $nom, 'moyenne' => $moyenne, 'decision' => $decision]
+            + messagePersonnalise($decision);
     }
 }
 
