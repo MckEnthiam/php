@@ -86,6 +86,16 @@ AKOSSOU_COMLAVI_DIDIER_ETHIAM_PHP_TP2/
 └── README.md
 ```
 
+## Tests
+
+Les règles de calcul sont testées par de petits scripts PHP, sans dépendance :
+
+```bash
+php tests/test_notation.php
+```
+
+Les tests sont aussi lancés automatiquement par la GitHub Action du dépôt.
+
 ## Sécurité de base
 
 - Toute donnée saisie et réaffichée passe par `htmlspecialchars()` avec `ENT_QUOTES` et l'encodage UTF-8.
