@@ -5,10 +5,24 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/notation.php';
 
+session_start();
+
+const TAILLE_HISTORIQUE = 10; // Nombre de bulletins gardés dans l'historique.
+
+if (!isset($_SESSION['historique']) || !is_array($_SESSION['historique'])) {
+    $_SESSION['historique'] = [];
+}
+
 $nom           = '';
 $moyenneSaisie = '';
 $erreurs       = [];
 $bulletin      = null;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'vider') {
+    $_SESSION['historique'] = [];
+    header('Location: exercice1.php');
+    exit;
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // 1. Saisie du nom de l'étudiant.
@@ -33,8 +47,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $decision = determinerDecision($moyenne);
         $bulletin = ['nom' => $nom, 'moyenne' => $moyenne, 'decision' => $decision]
             + messagePersonnalise($decision);
+
+        // Le bulletin le plus récent est placé en tête de l'historique.
+        array_unshift($_SESSION['historique'], $bulletin);
+        $_SESSION['historique'] = array_slice($_SESSION['historique'], 0, TAILLE_HISTORIQUE);
     }
 }
+
+$historique = $_SESSION['historique'];
 
 /** Échappe une valeur pour l'afficher dans le HTML. */
 function e(string $texte): string
@@ -97,6 +117,36 @@ function e(string $texte): string
                 <dd><strong><?= e($bulletin['decision']) ?></strong></dd>
             </dl>
             <p class="message <?= $bulletin['classe'] ?>"><?= e($bulletin['message']) ?></p>
+        </section>
+    <?php endif; ?>
+
+    <?php if (count($historique) > 0): ?>
+        <section class="carte">
+            <h2>Derniers bulletins (<?= count($historique) ?>)</h2>
+            <table>
+                <thead>
+                    <tr><th>Étudiant</th><th class="nombre">Moyenne</th><th>Décision</th></tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($historique as $ligne): ?>
+                        <tr>
+                            <td><?= e($ligne['nom']) ?></td>
+                            <td class="nombre"><?= number_format($ligne['moyenne'], 2, ',', ' ') ?></td>
+                            <td><?= e($ligne['decision']) ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td>Moyenne de ces étudiants</td>
+                        <td class="nombre"><?= number_format(array_sum(array_column($historique, 'moyenne')) / count($historique), 2, ',', ' ') ?></td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+            <form method="post" action="exercice1.php" style="margin-top:14px">
+                <button class="bouton secondaire" type="submit" name="action" value="vider">Vider l'historique</button>
+            </form>
         </section>
     <?php endif; ?>
 
